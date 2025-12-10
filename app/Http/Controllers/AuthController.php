@@ -2,11 +2,13 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
 use App\Models\User;
-use Illuminate\Support\Facades\Hash;
 use Firebase\JWT\JWT;
 use Firebase\JWT\Key;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Database\QueryException;
+use Illuminate\Validation\ValidationException;
 
 
 class AuthController extends Controller
@@ -66,24 +68,43 @@ class AuthController extends Controller
 
     public function register(Request $request)
     {
-        $request->validate([
-            'name' => 'required',
-            'email' => 'required|email|unique:users',
-            'password' => 'required|min:6',
-        ]);
+        try {
+            $request->validate([
+                'name'     => 'required',
+                'email'    => 'required|email|unique:users,email',
+                'password' => 'required|min:6',
+            ]);
 
-        // Logic for user registration
-        $user = User::create([
-            'name' => $request->name,
-            'email' => $request->email,
-            'password' => bcrypt($request->password),
-            'role' => 'user',
-        ]);
+            $user = User::create([
+                'name'     => $request->name,
+                'email'    => $request->email,
+                'password' => bcrypt($request->password),
+                'role'     => 'user',
+            ]);
 
-        return response()->json([
-            'status' => true,
-            'message' => 'User registered successfully',
-            'data' => $user
-        ], 201);
+            return response()->json([
+                'status'  => true,
+                'message' => 'User registered successfully',
+                'data'    => $user
+            ], 201);
+        } catch (ValidationException $e) {
+            return response()->json([
+                'status'  => false,
+                'message' => 'Validation error',
+                'errors'  => $e->errors(),
+            ], 422);
+        } catch (QueryException $e) {
+            return response()->json([
+                'status'  => false,
+                'message' => 'Database error',
+                'error'   => $e->getMessage(),
+            ], 500);
+        } catch (\Exception $e) {
+            return response()->json([
+                'status'  => false,
+                'message' => 'Server error',
+                'error'   => $e->getMessage(),
+            ], 500);
+        }
     }
 }
