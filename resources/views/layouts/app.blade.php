@@ -75,6 +75,88 @@
             background-color: #f9fafb;
             /* gray-50 */
         }
+
+        /* ===== Table atoms ===== */
+        .th-mini {
+            background: #f9fafb;
+            border-bottom: 1px solid #e5e7eb;
+            padding: .85rem 1.25rem;
+            font-size: .70rem;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            color: #6b7280;
+            font-weight: 700;
+            text-align: left;
+            white-space: nowrap;
+        }
+
+        .td-mini {
+            padding: .75rem 1.25rem;
+            vertical-align: middle;
+        }
+
+        .row-soft {
+            background: #fff;
+        }
+
+        .row-soft:hover {
+            background: #f9fafb;
+        }
+
+        /* ===== Badge ===== */
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            padding: .25rem .6rem;
+            border-radius: 9999px;
+            font-size: .70rem;
+            font-weight: 700;
+            border: 1px solid transparent;
+        }
+
+        .badge-indigo {
+            background: #eef2ff;
+            color: #4338ca;
+            border-color: #e0e7ff;
+        }
+
+        .badge-emerald {
+            background: #ecfdf5;
+            color: #047857;
+            border-color: #d1fae5;
+        }
+
+        .badge-gray {
+            background: #f9fafb;
+            color: #374151;
+            border-color: #f3f4f6;
+        }
+
+        /* ===== Icon buttons ===== */
+        .icon-btn {
+            width: 34px;
+            height: 34px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            border: 1px solid #e5e7eb;
+            background: #fff;
+            color: #6b7280;
+            transition: .15s ease;
+        }
+
+        .icon-btn:hover {
+            background: #f9fafb;
+            color: #111827;
+            border-color: #d1d5db;
+        }
+
+        .icon-btn-warn:hover {
+            background: #fffbeb;
+            border-color: #fde68a;
+            color: #b45309;
+        }
     </style>
     {{-- dataTables end --}}
 </head>
@@ -88,7 +170,7 @@
         <!-- Main Content -->
         <div class="flex-1 flex flex-col ml-64">
             <!-- Navbar -->
-            @include('layouts.navbar')
+            {{-- @include('layouts.navbar') --}}
 
             <!-- Page Content -->
             <main class="flex-1 p-6">
@@ -119,7 +201,7 @@
         });
     </script>
 
-    {{-- FLASH MESSAGE TOAST --}}
+
     @if (session('success'))
         <script>
             Toast.fire({
@@ -138,16 +220,113 @@
         </script>
     @endif
 
-    {{-- ... konten ... --}}
+    @if ($errors->any())
+        <script>
+            Toast.fire({
+                icon: 'error',
+                title: @json($errors->first())
+            });
+        </script>
+    @endif
 
-    {{-- jQuery + Bootstrap JS (kalau belum ada) --}}
+
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-    {{-- DataTables --}}
+
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.8/css/dataTables.bootstrap5.min.css">
     <script src="https://cdn.datatables.net/1.13.8/js/jquery.dataTables.min.js"></script>
     <script src="https://cdn.datatables.net/1.13.8/js/dataTables.bootstrap5.min.js"></script>
 
     {{-- Global JS kamu --}}
-    <script src="{{ asset('js/app.js') }}"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const table = document.querySelector("#usersTable");
+            if (!table) return; // kalau halaman lain, skip
+
+            new DataTable(table, {
+                paging: true,
+                searching: true,
+                ordering: true,
+                pageLength: 10,
+                columnDefs: [{
+                        orderable: false,
+                        searchable: false,
+                        targets: [0, 5]
+                    },
+                    // 0 = No, 5 = Aksi (sesuaikan kolom)
+                ],
+                language: {
+                    search: "Cari:",
+                    lengthMenu: "Tampilkan _MENU_ data",
+                    info: "Menampilkan _START_ sampai _END_ dari _TOTAL_ data",
+                    zeroRecords: "Data tidak ditemukan",
+                    paginate: {
+                        previous: "‹",
+                        next: "›",
+                    },
+                },
+            });
+        });
+    </script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const table = document.querySelector("#carsTable");
+            if (!table) return; // kalau halaman lain, skip
+
+            new DataTable(table, {
+                paging: true,
+                searching: true,
+                ordering: true,
+                pageLength: 10,
+                columnDefs: [{
+                        orderable: false,
+                        searchable: false,
+                        targets: [0, 6]
+                    },
+                    // 0 = No, 5 = Aksi (sesuaikan kolom)
+                ],
+                language: {
+                    search: "Cari:",
+                    lengthMenu: "Tampilkan _MENU_ data",
+                    info: "Menampilkan _START_ sampai _END_ dari _TOTAL_ data",
+                    zeroRecords: "Data tidak ditemukan",
+                    paginate: {
+                        previous: "‹",
+                        next: "›",
+                    },
+                },
+            });
+        });
+    </script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const table = document.querySelector("#tripsTable");
+            if (!table) return; // kalau halaman lain, skip
+
+            new DataTable(table, {
+                paging: true,
+                searching: true,
+                ordering: true,
+                pageLength: 10,
+                columnDefs: [{
+                        orderable: false,
+                        searchable: false,
+                        targets: [0, 6]
+                    },
+                    // 0 = No, 5 = Aksi (sesuaikan kolom)
+                ],
+                language: {
+                    search: "Cari:",
+                    lengthMenu: "Tampilkan _MENU_ data",
+                    info: "Menampilkan _START_ sampai _END_ dari _TOTAL_ data",
+                    zeroRecords: "Data tidak ditemukan",
+                    paginate: {
+                        previous: "‹",
+                        next: "›",
+                    },
+                },
+            });
+        });
+    </script>
 
 </body>
 

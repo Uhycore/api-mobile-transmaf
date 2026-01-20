@@ -16,21 +16,6 @@
 
     <!-- Right Side -->
     <div class="flex items-center gap-4">
-        <!-- Notifications -->
-        <button class="relative p-2 text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded-lg">
-            <i class="fas fa-bell text-xl"></i>
-            <span class="absolute top-1 right-1 w-2 h-2 bg-red-500 rounded-full"></span>
-        </button>
-
-        <!-- Messages -->
-        <button class="relative p-2 text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded-lg">
-            <i class="fas fa-envelope text-xl"></i>
-            <span
-                class="absolute top-1 right-1 w-5 h-5 bg-blue-500 rounded-full text-white text-xs flex items-center justify-center">3</span>
-        </button>
-
-        <!-- Divider -->
-        <div class="h-8 w-px bg-gray-300"></div>
 
         <!-- User Menu -->
         <div class="flex items-center gap-3 cursor-pointer hover:bg-gray-100 p-2 rounded-lg">

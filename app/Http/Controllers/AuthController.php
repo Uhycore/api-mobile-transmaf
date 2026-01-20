@@ -38,8 +38,6 @@ class AuthController extends Controller
                 'message' => 'Password salah'
             ], 401);
         }
-
-        // ✅ Payload JWT
         $payload = [
             'iss' => config('app.url'),
             'iat' => time(),
@@ -48,7 +46,6 @@ class AuthController extends Controller
             'role' => $user->role
         ];
 
-        // ✅ Generate Token
         $jwt = JWT::encode($payload, env('JWT_SECRET'), 'HS256');
 
         return response()->json([
